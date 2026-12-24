@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital@0;1&display=swap");
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 5rem 1fr;
+}
+
+.content {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-inline: 1.5rem;
+    background: var(--header-bg);
+}
+
+.preview-btn {
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-style: italic;
+    font-size: 1.5rem;
+    font-family: "Lora", serif;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    min-height: 25rem;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 2rem 2.5rem;
+    background: var(--hero-bg);
+}
+
+/* textarea */
+.hero-title, .hero-description {
+    width: 100%;
+    border: none;
+    background: transparent;
+    resize: none;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.2;
+}
+
+.hero-description {
+    font-size: 1.5rem;
+    font-style: italic;
+}
+
+.hero-title::placeholder, .hero-description::placeholder {
+    color: inherit;
+    opacity: 1;
+}
+
+.hero-info {
+    display: grid;
+    place-items: center;
+    background: var(--info-bg);
+}
+
+.info-btn {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--button-bg);
+}
+
+.canvas {
+    display: grid;
+    place-items: center;
+    padding: 3rem 1.5rem;
+}
+
+.add-portfolio-section-btn {
+    width: 6rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--button-bg);
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.preview-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.add-portfolio-section-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
