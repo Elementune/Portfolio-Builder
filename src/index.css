@@ -9,6 +9,7 @@
   --border: #CFCAC2;
   --text: #171717;
   --accent: #9E473B;
+  --focus: #6F6A60;
 }
 
 *, *::before, *::after {box-sizing: border-box;}

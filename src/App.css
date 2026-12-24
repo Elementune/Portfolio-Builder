@@ -34,12 +34,88 @@
 }
 
 .hero-text {
-    display: flex;
-    flex-direction: column;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
     gap: 0.5rem;
+    min-height: 22rem;
     padding: 1.5rem 1rem;
     background: var(--hero-bg);
 }
+
+/* Where each field sits */
+.field { min-width: 0; }
+.field[data-zone] { grid-column: 1 / -1; }
+
+.field[data-zone^="top"] { grid-row: 1; align-self: start; }
+.field[data-zone="center"] { grid-row: 2; align-self: center; }
+.field[data-zone^="bottom"] { grid-row: 3; align-self: end; }
+
+.field[data-zone$="left"] { text-align: left; }
+.field[data-zone="center"] { text-align: center; }
+.field[data-zone$="right"] { text-align: right; }
+
+/* Both fields in one row: half the width each */
+.field[data-shared="true"][data-zone$="left"] { grid-column: 1; }
+.field[data-shared="true"][data-zone$="right"] { grid-column: 2; }
+
+.field[data-zone="center"] .field-row {padding-right: 2rem}
+
+/* Handle + textarea */
+.field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.field[data-zone$="right"] .field-row { flex-direction: row-reverse; }
+
+.drag-handle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--focus);
+    cursor: grab;
+    touch-action: none;
+}
+
+.field.is-dragging {
+    position: relative;
+    z-index: 2;
+    opacity: 0.6;
+}
+
+/* Drop targets, only shown while dragging */
+.drop-zones {
+    position: absolute;
+    inset: 0.5rem;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.drop-cell { display: grid; gap: 0.25rem; }
+.drop-cell[data-cell="center"] { grid-column: 1 / -1; }
+
+.drop-zone {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--focus);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--hero-bg) 85%, transparent);
+    font-size: 0.875rem;
+}
+
+.drop-zone.is-over { background: var(--button-bg); }
+.drop-zone.is-taken { opacity: 0.4; }
 
 /* textarea */
 .hero-title, .hero-description {
@@ -47,9 +123,11 @@
     border: none;
     background: transparent;
     resize: none;
+    text-align: inherit;
 }
 
 .hero-title {
+    width: 100%;
     font-size: 2.5rem;
     line-height: 1.2;
 }
@@ -57,6 +135,21 @@
 .hero-description {
     font-size: 1.25rem;
     font-style: italic;
+}
+
+@supports (field-sizing: content) {
+    .hero-title, .hero-description {
+        field-sizing: content;
+        overflow: hidden;
+    }
+}
+
+.field[data-shared="true"] .hero-title {font-size: 1.5rem;}
+
+.hero-title:focus-visible, .hero-description:focus-visible {
+    outline: 1px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
 }
 
 .hero-title::placeholder, .hero-description::placeholder {
@@ -121,9 +214,10 @@
 
     .hero-text {padding: 2rem;}
     .hero-title {font-size: 3.5rem;}
+    .field[data-shared="true"] .hero-title {font-size: 2rem;}
     .hero-description {font-size: 1.5rem;}
 
-    .add-btn {
+    .add-portfolio-section-btn {
         width: 5.5rem;
         font-size: 2.75rem;
     }
@@ -137,6 +231,7 @@
     .hero {min-height: 25rem;}
     .hero-text {padding: 2rem 2.5rem;}
     .hero-title {font-size: 4.5rem}
+    .field[data-shared="true"] .hero-title {font-size: 4.5rem;}
     .hero-description {font-size: 2.25rem;}
 
     .info-btn {
@@ -145,8 +240,9 @@
         font-size: 1.25rem;
     }
 
-    .add-btn {
+    .add-portfolio-section-btn {
         width: 6.5rem;
         font-size: 3.5rem;
     }
 }
+
