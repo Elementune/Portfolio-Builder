@@ -167,6 +167,9 @@
 
 
 .canvas {
+    position: relative;
+    overflow: hidden;
+    min-height: 15rem;
     display: grid;
     place-items: center;
     padding: 2rem 1rem;
