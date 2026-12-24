@@ -10,6 +10,8 @@
   --text: #171717;
   --accent: #9E473B;
   --focus: #6F6A60;
+  --button-hover: #D7D1B9;
+  --button-active: #CFCAC2;
 }
 
 *, *::before, *::after {box-sizing: border-box;}

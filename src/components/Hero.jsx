@@ -2,6 +2,7 @@ import { useState } from "react"
 import {DragDropProvider, KeyboardSensor, PointerSensor} from "@dnd-kit/react"
 import DraggableField from "./DraggableField"
 import DropZone from "./DropZone"
+import HeroLinks from "./HeroLinks"
 
 const ZONES = ["top-left", "top-right", "center", "bottom-left", "bottom-right"]
 
@@ -113,9 +114,7 @@ function Hero() {
                 </div>
             </DragDropProvider>
 
-            <div className="hero-info">
-                <button type="button" className="info-btn">click to add info</button>
-            </div>
+            <HeroLinks/>
         </section>
     )
 }

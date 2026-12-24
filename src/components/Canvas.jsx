@@ -1,14 +1,11 @@
-import {Plus} from "lucide-react"
+import { Plus } from "lucide-react"
+import RoundButton from "./RoundButton"
 
 function Canvas() {
     return (
-        <>
         <section className="canvas" aria-label="Portfolio sections">
-            <button type="button" className="add-portfolio-section-btn" aria-label="Add portfolio section">
-                <Plus color="#171717" size="1.7em" strokeWidth={0.7} aria-hidden="true"/>
-            </button>
+            <RoundButton icon={Plus} label="Add portfolio section" tooltip="click to add a section" />
         </section>
-        </>
     )
 }
 

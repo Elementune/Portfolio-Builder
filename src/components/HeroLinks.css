@@ -1,0 +1,86 @@
+.hero-info.links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.5rem 1rem;
+}
+
+.links-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 30rem;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+/* The empty first column balances the delete button, so the url stays centered */
+.link-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.link-row .link-input { grid-column: 2; }
+
+.link-input {
+    width: 100%;
+    padding: 0.375rem 0;
+    border: none;
+    border-bottom: 1px solid var(--focus);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.link-input::placeholder {
+    color: var(--focus);
+    font-style: italic;
+    opacity: 1;
+}
+
+.link-input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--text);
+    box-shadow: 0 1px 0 var(--text);
+}
+
+.link-input[aria-invalid="true"] {
+    border-bottom-color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+    text-overflow: ellipsis;
+}
+
+.links-error {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.875rem;
+}
+
+.link {
+    display: block;
+    overflow: hidden;
+    padding: 0.375rem 0;
+    color: inherit;
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.link:hover { color: var(--accent); }
+
+/* Pushes the confirm / edit button to the bottom */
+.links-action { margin-top: auto; }
+
+@media (min-width: 768px) {
+    .link-input { font-size: 0.875rem; }
+}

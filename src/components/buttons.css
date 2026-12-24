@@ -1,0 +1,94 @@
+.round-btn, .pill-btn {
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--button-bg);
+    transition: background-color 150ms;
+}
+
+@media (hover: hover) {
+    .round-btn:hover, .pill-btn:hover {background: var(--button-hover)}
+}
+
+.round-btn:active, .pill-btn:active {background: var(--button-active);}
+
+.round-btn {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 2.25rem;
+    line-height: 1;
+}
+
+.pill-btn {
+    min-height: 3rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .round-btn {
+        width: 5.5rem;
+        font-size: 2.75rem;
+    }
+}
+
+/* PC */
+@media (min-width: 1280px) {
+    .round-btn {
+        width: 6.5rem;
+        font-size: 3.5rem;
+    }
+
+    .pill-btn {
+        min-height: 5rem;
+        border-radius: 1rem;
+        font-size: 1.25rem;
+    }
+}
+
+.round-btn.is-small {
+    width: 2.5rem;
+    font-size: 1.125rem;
+}
+
+.pill-btn.is-small {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 3;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background: rgb(242 241 239 / 60%);
+    font-size: 1rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+}
+
+.round-btn.is-small[data-tooltip]::after {
+    top: 50%;
+    left: calc(100% + 0.5rem);
+    translate: 0 -50%;
+}
+
+[data-tooltip]:focus-visible::after { opacity: 1; }
+
+@media (hover: hover) {
+    [data-tooltip]:hover::after { opacity: 1; }
+}
