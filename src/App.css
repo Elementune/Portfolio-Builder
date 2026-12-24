@@ -3,7 +3,7 @@
 .page {
   min-height: 100dvh;
   display: grid;
-  grid-template-rows: 5rem 1fr;
+  grid-template-rows: 4rem 1fr;
 }
 
 .content {
@@ -15,30 +15,29 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding-inline: 1.5rem;
+    padding-inline: 1rem;
     background: var(--header-bg);
 }
 
 .preview-btn {
+    min-height: 2.75rem;
     border: none;
     background: none;
     color: var(--accent);
     font-style: italic;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-family: "Lora", serif;
 }
 
 .hero {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    min-height: 25rem;
 }
 
 .hero-text {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 2rem 2.5rem;
+    padding: 1.5rem 1rem;
     background: var(--hero-bg);
 }
 
@@ -51,12 +50,12 @@
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: 2.5rem;
     line-height: 1.2;
 }
 
 .hero-description {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-style: italic;
 }
 
@@ -68,29 +67,33 @@
 .hero-info {
     display: grid;
     place-items: center;
+    min-height: 10rem;
     background: var(--info-bg);
 }
 
 .info-btn {
+    min-height: 3rem;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: 0.75rem;
     background: var(--button-bg);
+    font-size: 1rem;
 }
 
 .canvas {
     display: grid;
     place-items: center;
-    padding: 3rem 1.5rem;
+    padding: 2rem 1rem;
 }
 
 .add-portfolio-section-btn {
-    width: 6rem;
+    width: 4.5rem;
     aspect-ratio: 1;
+    padding: 0;
     border: 1px solid var(--border);
     border-radius: 50%;
     background: var(--button-bg);
-    font-size: 3rem;
+    font-size: 2.25rem;
     line-height: 1;
 }
 
@@ -104,4 +107,46 @@
     display: grid;
     place-items: center;
     padding: 0;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .header {padding-inline: 1.5rem;}
+    .preview-btn {font-size: 1.5rem;}
+
+    .hero {
+        grid-template-columns: 3fr 2fr;
+        min-height: 20rem;
+    }
+
+    .hero-text {padding: 2rem;}
+    .hero-title {font-size: 3.5rem;}
+    .hero-description {font-size: 1.5rem;}
+
+    .add-btn {
+        width: 5.5rem;
+        font-size: 2.75rem;
+    }
+}
+
+/* PC */
+@media (min-width: 1280px) {
+    .page {grid-template-rows: 5rem 1fr;}
+    .preview-btn {font-size: 2.25rem;}
+
+    .hero {min-height: 25rem;}
+    .hero-text {padding: 2rem 2.5rem;}
+    .hero-title {font-size: 4.5rem}
+    .hero-description {font-size: 2.25rem;}
+
+    .info-btn {
+        min-height: 5rem;
+        border-radius: 1rem;
+        font-size: 1.25rem;
+    }
+
+    .add-btn {
+        width: 6.5rem;
+        font-size: 3.5rem;
+    }
 }
