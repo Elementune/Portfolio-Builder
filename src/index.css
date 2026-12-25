@@ -12,6 +12,7 @@
   --focus: #6F6A60;
   --button-hover: #D7D1B9;
   --button-active: #CFCAC2;
+  --image-border: #9E958A;
 }
 
 *, *::before, *::after {box-sizing: border-box;}

@@ -3,21 +3,11 @@ import { Minus, Plus } from "lucide-react"
 import PillButton from "./PillButton"
 import RoundButton from "./RoundButton"
 import "./HeroLinks.css"
+import { toWebUrl } from "../utils/toWebUrl"
+import { usePreview } from "../utils/PreviewContext"
 
 const MAX_LINKS = 6
 
-// Returns a full web address, or null if the text isn't one
-function toWebUrl(text) {
-    const withProtocol = /^https?:\/\//i.test(text) ? text : `https://${text}`
-
-    try {
-        const url = new URL(withProtocol)
-        const isValid = url.hostname.includes(".") && !url.username
-        return isValid ? url.href : null
-    } catch {
-        return null
-    }
-}
 
 // "https://github.com/" is shown as "github.com"
 function toLabel(url) {
@@ -25,6 +15,7 @@ function toLabel(url) {
 }
 
 function HeroLinks() {
+    const isPreview = usePreview()
     const [links, setLinks] = useState([]) // [{ id, url }]
     const [isEditing, setIsEditing] = useState(false)
     const [invalidIds, setInvalidIds] = useState([])
@@ -65,6 +56,25 @@ function HeroLinks() {
 
         setLinks(checked)
         setIsEditing(false)
+    }
+
+    // Preview: only the links that work, without buttons
+    if (isPreview) {
+        const urls = links.map((link) => toWebUrl(link.url)).filter((url) => url !== null)
+
+        return (
+            <div className="hero-info">
+                <ul className="links-list is-preview">
+                    {urls.map((url, index) => (
+                        <li key={index}>
+                            <a className="link" href={url} target="_blank" rel="noopener noreferrer">
+                                {toLabel(url)}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        )
     }
 
     // 1. Editing
