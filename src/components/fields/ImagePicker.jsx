@@ -1,5 +1,5 @@
-import { usePreview } from "../utils/PreviewContext"
-import FileButton from "./FileButton"
+import { usePreview } from "../../utils/PreviewContext"
+import FileButton from "../buttons/FileButton"
 
 function ImagePicker({ image, onChange }) {
     const isPreview = usePreview()

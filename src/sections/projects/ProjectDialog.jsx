@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react"
 import { Minus, X } from "lucide-react"
-import PillButton from "../components/PillButton"
-import RoundButton from "../components/RoundButton"
-import { createId } from "../utils/createId"
-import { usePreview } from "../utils/PreviewContext"
-import EditableText from "./EditableText"
-import FileButton from "./FileButton"
-import ImagePicker from "./ImagePicker"
+import PillButton from "../../components/buttons/PillButton"
+import RoundButton from "../../components/buttons/RoundButton"
+import { createId } from "../../utils/createId"
+import { usePreview } from "../../utils/PreviewContext"
+import EditableText from "../../components/fields/EditableText"
+import FileButton from "../../components/buttons/FileButton"
+import ImagePicker from "../../components/fields/ImagePicker"
 
 function ProjectDialog({ project, onChange, onClose }) {
     const dialog = useRef(null)

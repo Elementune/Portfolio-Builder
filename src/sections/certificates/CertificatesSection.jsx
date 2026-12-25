@@ -1,5 +1,5 @@
-import { createCertificate } from "./createItems"
-import CardSection from "./CardSection"
+import { createCertificate } from "../shared/createItems"
+import CardSection from "../shared/CardSection"
 import CertificateLink from "./CertificateLink"
 
 function CertificatesSection({ items, onChange }) {

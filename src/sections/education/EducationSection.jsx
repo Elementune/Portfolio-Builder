@@ -1,11 +1,11 @@
 import { useState } from "react"
 import { Minus, Plus } from "lucide-react"
-import PillButton from "../components/PillButton"
-import RoundButton from "../components/RoundButton"
-import { toWebUrl } from "../utils/toWebUrl"
-import { usePreview } from "../utils/PreviewContext"
-import { createEducation } from "./createItems"
-import "../components/HeroLinks.css"
+import PillButton from "../../components/buttons/PillButton"
+import RoundButton from "../../components/buttons/RoundButton"
+import { toWebUrl } from "../../utils/toWebUrl"
+import { usePreview } from "../../utils/PreviewContext"
+import { createEducation } from "../shared/createItems"
+import "../../styles/links.css"
 
 const MAX_ROWS = 6
 

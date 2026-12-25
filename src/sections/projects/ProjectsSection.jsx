@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { usePreview } from "../utils/PreviewContext"
-import { createProject } from "./createItems"
-import CardSection from "./CardSection"
+import { usePreview } from "../../utils/PreviewContext"
+import { createProject } from "../shared/createItems"
+import CardSection from "../shared/CardSection"
 import ProjectDialog from "./ProjectDialog"
 
 function ProjectsSection({ items, onChange }) {

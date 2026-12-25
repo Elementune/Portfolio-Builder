@@ -1,4 +1,4 @@
-import { usePreview } from "../utils/PreviewContext"
+import { usePreview } from "../../utils/PreviewContext"
 
 function EditableText({ value, onChange, placeholder, className, as: Tag = "p", autoFocus = false, rows = 1 }) {
     const isPreview = usePreview()

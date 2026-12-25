@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { toWebUrl } from "../utils/toWebUrl"
-import { usePreview } from "../utils/PreviewContext"
-import "../components/HeroLinks.css"
+import { toWebUrl } from "../../utils/toWebUrl"
+import { usePreview } from "../../utils/PreviewContext"
+import "../../styles/links.css"
 
 function CertificateLink({ link, onChange }) {
     const isPreview = usePreview()

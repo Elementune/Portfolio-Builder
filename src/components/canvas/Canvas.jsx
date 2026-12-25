@@ -1,14 +1,14 @@
 import { Fragment, useRef, useState } from "react"
 import { Plus } from "lucide-react"
-import RoundButton from "./RoundButton"
+import RoundButton from "../buttons/RoundButton"
 import SectionMenu from "./SectionMenu"
-import ProjectsSection from "../sections/ProjectsSection"
-import CertificatesSection from "../sections/CertificatesSection"
-import EducationSection from "../sections/EducationSection"
-import { createCertificate, createEducation, createProject } from "../sections/createItems"
-import { createId } from "../utils/createId"
-import { usePreview } from "../utils/PreviewContext"
-import "../sections/sections.css"
+import ProjectsSection from "../../sections/projects/ProjectsSection"
+import CertificatesSection from "../../sections/certificates/CertificatesSection"
+import EducationSection from "../../sections/education/EducationSection"
+import { createCertificate, createEducation, createProject } from "../../sections/shared/createItems"
+import { createId } from "../../utils/createId"
+import { usePreview } from "../../utils/PreviewContext"
+import "../../sections/shared/sections.css"
 
 // What to show for each menu option, and what a new section starts with
 const SECTION_TYPES = {

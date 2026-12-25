@@ -4,7 +4,7 @@ import DraggableField from "./DraggableField"
 import DropZone from "./DropZone"
 import HeroLinks from "./HeroLinks"
 import HeroPreview from "./HeroPreview"
-import { usePreview } from "../utils/PreviewContext"
+import { usePreview } from "../../utils/PreviewContext"
 
 const ZONES = ["top-left", "top-right", "center", "bottom-left", "bottom-right"]
 

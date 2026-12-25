@@ -1,4 +1,4 @@
-import {createId} from '../utils/createId'
+import {createId} from '../../utils/createId'
 
 export const createProject = () => ({id: createId(), heading: "", image: null, blocks: []})
 

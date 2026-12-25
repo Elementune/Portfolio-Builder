@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import './App.css'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Canvas from './components/Canvas'
-import PillButton from './components/PillButton'
+import './styles/App.css'
+import Header from './components/header/Header'
+import Hero from './components/hero/Hero'
+import Canvas from './components/canvas/Canvas'
+import PillButton from './components/buttons/PillButton'
 import { PreviewContext } from './utils/PreviewContext'
-import './preview.css'
+import './styles/preview.css'
 
 function App() {
   const [isPreview, setIsPreview] = useState(false)

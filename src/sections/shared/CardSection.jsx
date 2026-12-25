@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react"
-import RoundButton from "../components/RoundButton"
-import { usePreview } from "../utils/PreviewContext"
-import EditableText from "./EditableText"
-import ImagePicker from "./ImagePicker"
+import RoundButton from "../../components/buttons/RoundButton"
+import { usePreview } from "../../utils/PreviewContext"
+import EditableText from "../../components/fields/EditableText"
+import ImagePicker from "../../components/fields/ImagePicker"
 
 const MAX_CARDS = 3
 

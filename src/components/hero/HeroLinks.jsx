@@ -1,10 +1,10 @@
 import { useRef, useState } from "react"
 import { Minus, Plus } from "lucide-react"
-import PillButton from "./PillButton"
-import RoundButton from "./RoundButton"
-import "./HeroLinks.css"
-import { toWebUrl } from "../utils/toWebUrl"
-import { usePreview } from "../utils/PreviewContext"
+import PillButton from "../buttons/PillButton"
+import RoundButton from "../buttons/RoundButton"
+import "../../styles/links.css"
+import { toWebUrl } from "../../utils/toWebUrl"
+import { usePreview } from "../../utils/PreviewContext"
 
 const MAX_LINKS = 6
 
